@@ -1,0 +1,26 @@
+<%- include('partials/header', { title: 'ფილმები' }) %>
+
+<main class="container">
+    <h1>ფილმების სია</h1>
+
+    <div class="movies-grid">
+        <% movies.forEach(function(movie) { %>
+            <div class="card">
+                <img src="<%= movie.image %>" alt="<%= movie.name %>">
+
+                <h2>
+                    <%= movie.name %>
+                    <% if (movie.rating > 8.0) { %>
+                        ⭐
+                    <% } %>
+                </h2>
+
+                <p><strong>ჟანრი:</strong> <%= movie.genre %></p>
+                <p><strong>წელი:</strong> <%= movie.year %></p>
+                <p><strong>IMDB:</strong> <%= movie.rating %></p>
+            </div>
+        <% }) %>
+    </div>
+</main>
+
+<%- include('partials/footer') %>
